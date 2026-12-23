@@ -189,6 +189,18 @@
             </button>
           </li>
           <li>
+            <button @click="filterCategory('football')" class="px-3 py-2 rounded hover:text-black hover:bg-gray-200/60 transition-colors inline-flex items-center gap-1">
+              <span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>
+              {{ localeStore.t('navFootball') }}
+            </button>
+          </li>
+          <li>
+            <button @click="filterCategory('racing')" class="px-3 py-2 rounded hover:text-black hover:bg-gray-200/60 transition-colors inline-flex items-center gap-1">
+              <span class="w-1.5 h-1.5 rounded-full bg-amber-500"></span>
+              {{ localeStore.t('navRacing') }}
+            </button>
+          </li>
+          <li>
             <button @click="goToSection('fabrics')" class="px-3 py-2 rounded hover:text-black hover:bg-gray-200/60 transition-colors inline-block">
               {{ localeStore.t('navFabrics') }}
             </button>
@@ -236,7 +248,7 @@
             <Tag class="w-4 h-4 text-emerald-700" />
             <span>{{ localeStore.t('navCatalog') }}</span>
           </div>
-          <span class="text-[10px] bg-black text-nezo-lime font-mono px-1.5 py-0.5 rounded">22 KODE</span>
+          <span class="text-[10px] bg-black text-nezo-lime font-mono px-1.5 py-0.5 rounded">{{ catalogStore.products.length }} KODE</span>
         </button>
 
         <button 
@@ -250,6 +262,16 @@
         <button @click="filterCategory('lengan_pendek'); isMobileMenuOpen = false" class="py-2 px-3 rounded hover:bg-gray-100 flex items-center justify-between text-left">
           <span>{{ localeStore.t('navLenganPendek') }}</span>
           <span class="text-[10px] bg-nezo-lime text-black font-bold px-1.5 py-0.5 rounded">NEW</span>
+        </button>
+
+        <button @click="filterCategory('football'); isMobileMenuOpen = false" class="py-2 px-3 rounded hover:bg-gray-100 flex items-center justify-between text-left">
+          <span>{{ localeStore.t('navFootball') }}</span>
+          <span class="text-[10px] bg-emerald-600 text-white font-bold px-1.5 py-0.5 rounded">{{ countCategory('football') }} NEW</span>
+        </button>
+
+        <button @click="filterCategory('racing'); isMobileMenuOpen = false" class="py-2 px-3 rounded hover:bg-gray-100 flex items-center justify-between text-left">
+          <span>{{ localeStore.t('navRacing') }}</span>
+          <span class="text-[10px] bg-amber-500 text-slate-950 font-bold px-1.5 py-0.5 rounded">{{ countCategory('racing') }} NEW</span>
         </button>
 
         <button 
@@ -303,6 +325,8 @@ const catalogStore = useCatalogStore()
 const localeStore = useLocaleStore()
 
 const isMobileMenuOpen = ref(false)
+
+const countCategory = (cat) => catalogStore.products.filter(p => p.category === cat).length
 
 const goToSection = (sectionId) => {
   if (catalogStore.currentView !== 'home') {

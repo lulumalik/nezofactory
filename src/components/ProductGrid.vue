@@ -6,7 +6,7 @@
         <div>
           <div class="flex items-center gap-2 mb-1">
             <span class="w-3 h-3 rounded-full bg-nezo-lime border-2 border-black"></span>
-            <span class="text-xs font-black uppercase tracking-widest text-gray-500">Nezo Volley Series</span>
+            <span class="text-xs font-black uppercase tracking-widest text-gray-500">Nezo Jersey Series</span>
           </div>
           <h2 class="text-2xl sm:text-3xl font-display font-black text-gray-900 tracking-tight relative inline-block">
             {{ localeStore.t('portfolioTitle') }}
@@ -49,7 +49,7 @@
                 : 'bg-gray-100 hover:bg-gray-200 text-gray-700'
             ]"
           >
-            {{ localeStore.t('filterReguler') }} (17)
+            {{ localeStore.t('filterReguler') }} ({{ countCategory('reguler') }})
           </button>
 
           <button 
@@ -62,7 +62,33 @@
             ]"
           >
             <span>{{ localeStore.t('filterShort') }}</span>
-            <span class="text-[10px] bg-nezo-lime text-black font-extrabold px-1.5 rounded-full">5</span>
+            <span class="text-[10px] bg-nezo-lime text-black font-extrabold px-1.5 rounded-full">{{ countCategory('lengan_pendek') }}</span>
+          </button>
+
+          <button 
+            @click="catalogStore.selectedCategory = 'football'"
+            :class="[
+              'px-4 py-2 rounded-full text-xs font-bold transition-all whitespace-nowrap flex items-center gap-1.5',
+              catalogStore.selectedCategory === 'football' 
+                ? 'bg-emerald-700 text-white shadow' 
+                : 'bg-emerald-50 text-emerald-700 hover:bg-emerald-100'
+            ]"
+          >
+            <span>{{ localeStore.t('filterFootball') }}</span>
+            <span class="text-[10px] bg-emerald-600 text-white font-extrabold px-1.5 rounded-full">{{ countCategory('football') }}</span>
+          </button>
+
+          <button 
+            @click="catalogStore.selectedCategory = 'racing'"
+            :class="[
+              'px-4 py-2 rounded-full text-xs font-bold transition-all whitespace-nowrap flex items-center gap-1.5',
+              catalogStore.selectedCategory === 'racing' 
+                ? 'bg-amber-500 text-slate-950 shadow' 
+                : 'bg-amber-50 text-amber-800 hover:bg-amber-100'
+            ]"
+          >
+            <span>{{ localeStore.t('filterRacing') }}</span>
+            <span class="text-[10px] bg-amber-500 text-slate-950 font-extrabold px-1.5 rounded-full">{{ countCategory('racing') }}</span>
           </button>
 
           <button 
@@ -169,6 +195,8 @@ const localeStore = useLocaleStore()
 
 const itemsToShow = ref(10)
 const isShowingOnlyFavs = ref(false)
+
+const countCategory = (cat) => catalogStore.products.filter(p => p.category === cat).length
 
 const filterOnlyFavorites = () => {
   isShowingOnlyFavs.value = !isShowingOnlyFavs.value

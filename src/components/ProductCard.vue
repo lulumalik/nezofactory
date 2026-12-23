@@ -12,13 +12,16 @@
       <!-- Badges (Top Left) -->
       <div class="absolute top-2 left-2 flex flex-col gap-1 items-start z-10">
         <span 
-          v-if="product.category === 'lengan_pendek'"
-          class="px-2 py-0.5 rounded text-[10px] font-extrabold tracking-wide uppercase bg-purple-600 text-white shadow-sm"
+          v-if="product.category && product.category !== 'reguler'"
+          :class="[
+            'px-2 py-0.5 rounded text-[10px] font-extrabold tracking-wide uppercase shadow-sm',
+            getCategoryBadgeClass(product.category)
+          ]"
         >
-          Wanita / Short
+          {{ getCategoryShortLabel(product.category, localeStore.currentLang) }}
         </span>
         <span 
-          v-else-if="product.badge"
+          v-if="product.badge && product.badge !== 'Lengan Pendek'"
           :class="[
             'px-2 py-0.5 rounded text-[10px] font-extrabold tracking-wide uppercase shadow-sm',
             product.badge === 'Best Seller' ? 'bg-nezo-red text-white' : 
@@ -66,8 +69,8 @@
             <span>{{ product.code }}</span>
           </button>
           <span class="bg-gray-100 px-1.5 py-0.5 rounded text-[10px] text-gray-600 uppercase font-mono whitespace-nowrap shrink-0">
-            <span class="sm:hidden">{{ product.category === 'lengan_pendek' ? 'Wanita' : 'Reguler' }}</span>
-            <span class="hidden sm:inline">{{ product.category === 'lengan_pendek' ? 'Lengan Pendek' : 'Reguler' }}</span>
+            <span class="sm:hidden">{{ getCategoryShortLabel(product.category, localeStore.currentLang) }}</span>
+            <span class="hidden sm:inline">{{ getCategoryShortLabel(product.category, localeStore.currentLang) }}</span>
           </span>
         </div>
 
@@ -81,7 +84,7 @@
 
         <!-- Feature note / Tagline -->
         <p class="text-[10px] sm:text-[11px] text-gray-500 line-clamp-1 mt-0.5">
-          {{ localeStore.t('freeCustomLabel') }} • Standar PBVSI
+          {{ localeStore.t('freeCustomLabel') }} • {{ product.category === 'football' || product.category === 'racing' ? 'Full Print Premium' : 'Standar PBVSI' }}
         </p>
 
         <!-- Color Swatch Dots (Matahari mockup style!) -->
@@ -122,7 +125,7 @@
 
 <script setup>
 import { computed } from 'vue'
-import { useCatalogStore } from '../stores/catalog'
+import { useCatalogStore, getCategoryShortLabel, getCategoryBadgeClass } from '../stores/catalog'
 import { useLocaleStore } from '../stores/locale'
 import { Heart, MessageCircle, Eye } from 'lucide-vue-next'
 

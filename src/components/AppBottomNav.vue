@@ -21,7 +21,7 @@
         <span class="text-[10px] mt-1 tracking-tight">{{ isEn ? 'Home' : 'Beranda' }}</span>
       </button>
 
-      <!-- 2. Katalog (22 Kode) -->
+      <!-- 2. Katalog (Semua Kode) -->
       <button 
         @click="handleNavCatalog"
         :class="[
@@ -32,7 +32,7 @@
         <div class="relative">
           <Tag class="w-5 h-5" :class="catalogStore.currentView === 'catalog' ? 'text-black stroke-[2.5]' : 'text-gray-500'" />
           <span class="absolute -top-1.5 -right-3 bg-black text-nezo-lime text-[9px] font-mono font-bold px-1 rounded-full border border-nezo-lime/40">
-            22
+             {{ catalogStore.products.length }}
           </span>
         </div>
         <span class="text-[10px] mt-1 tracking-tight">{{ isEn ? 'Catalog' : 'Katalog' }}</span>

@@ -79,6 +79,16 @@
               </button>
             </li>
             <li>
+              <button @click="filterCategory('football')" class="hover:text-white transition-colors text-left">
+                Jersey Football
+              </button>
+            </li>
+            <li>
+              <button @click="filterCategory('racing')" class="hover:text-white transition-colors text-left">
+                Jersey Racing
+              </button>
+            </li>
+            <li>
               <a href="#size-chart" class="hover:text-white transition-colors">
                 Jersey Voli Anak-Anak
               </a>

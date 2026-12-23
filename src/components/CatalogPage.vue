@@ -50,19 +50,19 @@
           <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 pt-2 text-xs">
             <div class="bg-white/5 border border-white/10 rounded-xl p-3">
               <span class="text-gray-400 block text-[11px]">Total Desain</span>
-              <strong class="text-white text-base sm:text-lg font-black font-mono">22 Model</strong>
+              <strong class="text-white text-base sm:text-lg font-black font-mono">{{ catalogStore.products.length }} Model</strong>
             </div>
             <div class="bg-white/5 border border-white/10 rounded-xl p-3">
-              <span class="text-gray-400 block text-[11px]">Lengan Reguler</span>
-              <strong class="text-nezo-lime text-base sm:text-lg font-black font-mono">17 Kode</strong>
+              <span class="text-gray-400 block text-[11px]">Jersey Voli</span>
+              <strong class="text-nezo-lime text-base sm:text-lg font-black font-mono">{{ countCategory(['reguler', 'lengan_pendek']) }} Kode</strong>
             </div>
             <div class="bg-white/5 border border-white/10 rounded-xl p-3">
-              <span class="text-gray-400 block text-[11px]">Lengan Pendek</span>
-              <strong class="text-emerald-400 text-base sm:text-lg font-black font-mono">5 Kode</strong>
+              <span class="text-gray-400 block text-[11px]">Jersey Football</span>
+              <strong class="text-emerald-400 text-base sm:text-lg font-black font-mono">{{ countCategory('football') }} Kode</strong>
             </div>
             <div class="bg-white/5 border border-white/10 rounded-xl p-3">
-              <span class="text-gray-400 block text-[11px]">Format Pesanan</span>
-              <strong class="text-white text-base sm:text-lg font-black font-mono">Direct WA</strong>
+              <span class="text-gray-400 block text-[11px]">Jersey Racing</span>
+              <strong class="text-amber-300 text-base sm:text-lg font-black font-mono">{{ countCategory('racing') }} Kode</strong>
             </div>
           </div>
         </div>
@@ -94,7 +94,7 @@
                 : 'bg-gray-100 text-gray-600 hover:bg-gray-200'
             ]"
           >
-            SEMUA (22)
+            SEMUA ({{ catalogStore.products.length }})
           </button>
 
           <!-- Reguler Codes -->
@@ -108,7 +108,11 @@
                 ? 'bg-black text-nezo-lime ring-2 ring-nezo-lime shadow-md scale-105' 
                 : p.category === 'lengan_pendek'
                   ? 'bg-rose-50 text-rose-700 hover:bg-rose-100 border border-rose-200'
-                  : 'bg-slate-100 text-slate-700 hover:bg-slate-200 border border-slate-200'
+                  : p.category === 'football'
+                    ? 'bg-emerald-50 text-emerald-700 hover:bg-emerald-100 border border-emerald-200'
+                    : p.category === 'racing'
+                      ? 'bg-amber-50 text-amber-800 hover:bg-amber-100 border border-amber-200'
+                      : 'bg-slate-100 text-slate-700 hover:bg-slate-200 border border-slate-200'
             ]"
           >
             <span>{{ p.code }}</span>
@@ -200,16 +204,18 @@
                 <span>KODE: {{ product.code }}</span>
               </div>
               <span 
-                v-if="product.category === 'lengan_pendek'"
-                class="bg-rose-600 text-white text-[10px] font-bold px-2 py-0.5 rounded shadow"
+                :class="[
+                  'text-[10px] font-bold px-2 py-0.5 rounded shadow',
+                  getCategoryBadgeClass(product.category)
+                ]"
               >
-                Lengan Pendek Wanita
+                {{ getCategoryLabel(product.category, localeStore.currentLang) }}
               </span>
               <span 
-                v-else
-                class="bg-slate-800 text-gray-200 text-[10px] font-bold px-2 py-0.5 rounded shadow"
+                v-if="product.badge === 'Terbaru'"
+                class="bg-black text-nezo-lime border border-nezo-lime/40 text-[10px] font-bold px-2 py-0.5 rounded shadow"
               >
-                Reguler / Pria
+                TERBARU
               </span>
             </div>
 
@@ -291,7 +297,7 @@
 
                 <!-- Direct Order Verification Page Preview -->
                 <button
-                  @click="catalogStore.navigateTo('order', { code: product.code, cut: product.category === 'lengan_pendek' ? 'Lengan Pendek (Wanita)' : 'Dewasa (Unisex / Pria)' })"
+                  @click="catalogStore.navigateTo('order', { code: product.code, cut: getCategoryCut(product.category) })"
                   class="py-1.5 px-2 rounded-lg bg-gray-100 hover:bg-gray-200 text-slate-800 font-semibold text-[11px] flex items-center justify-center gap-1"
                   title="Lihat Format Order Halaman"
                 >
@@ -328,7 +334,7 @@
 
 <script setup>
 import { ref, computed, watch, onMounted } from 'vue'
-import { useCatalogStore } from '../stores/catalog'
+import { useCatalogStore, getCategoryLabel, getCategoryBadgeClass, getCategoryCut } from '../stores/catalog'
 import { useLocaleStore } from '../stores/locale'
 import { 
   ArrowLeft, Search, X, Tag, Copy, MessageCircle, 
@@ -342,13 +348,20 @@ const searchInput = ref('')
 const activeCodeFilter = ref('')
 const selectedCategory = ref('all')
 
-const categoryOptions = [
-  { value: 'all', label: 'Semua Desain (22)' },
-  { value: 'reguler', label: 'Reguler Pria (17)' },
-  { value: 'lengan_pendek', label: 'Lengan Pendek Wanita (5)' },
-  { value: 'populer', label: 'Paling Populer' },
-  { value: 'best_seller', label: 'Best Seller' }
-]
+const countCategory = (cats) => {
+  const list = Array.isArray(cats) ? cats : [cats]
+  return catalogStore.products.filter(p => list.includes(p.category)).length
+}
+
+const categoryOptions = computed(() => [
+  { value: 'all', label: `Semua Desain (${catalogStore.products.length})` },
+  { value: 'reguler', label: `Reguler Pria (${countCategory('reguler')})` },
+  { value: 'lengan_pendek', label: `Lengan Pendek Wanita (${countCategory('lengan_pendek')})` },
+  { value: 'football', label: `${localeStore.t('filterFootball')} (${countCategory('football')})` },
+  { value: 'racing', label: `${localeStore.t('filterRacing')} (${countCategory('racing')})` },
+  { value: 'populer', label: localeStore.t('filterPopular') },
+  { value: 'best_seller', label: localeStore.t('filterBestSeller') }
+])
 
 // Initialize filter from store if navigated with specific code
 onMounted(() => {
@@ -374,10 +387,8 @@ const displayedProducts = computed(() => {
   let list = catalogStore.products
 
   // Filter by category
-  if (selectedCategory.value === 'reguler') {
-    list = list.filter(p => p.category === 'reguler')
-  } else if (selectedCategory.value === 'lengan_pendek') {
-    list = list.filter(p => p.category === 'lengan_pendek')
+  if (['reguler', 'lengan_pendek', 'football', 'racing'].includes(selectedCategory.value)) {
+    list = list.filter(p => p.category === selectedCategory.value)
   } else if (selectedCategory.value === 'populer') {
     list = list.filter(p => p.tags.includes('populer'))
   } else if (selectedCategory.value === 'best_seller') {

@@ -83,7 +83,7 @@
                 <span>{{ localeStore.t('orderProductImage') }}</span>
               </span>
               <span class="font-mono text-xs font-bold text-slate-800 bg-slate-100 px-2 py-0.5 rounded border">
-                {{ targetProduct?.category === 'lengan_pendek' ? 'Lengan Pendek Wanita' : 'Reguler / Pria' }}
+                {{ targetProduct ? getCategoryLabel(targetProduct.category, localeStore.currentLang) : 'Reguler / Pria' }}
               </span>
             </div>
 
@@ -333,7 +333,7 @@
         <div class="flex items-center justify-between mb-6 pb-4 border-b border-gray-100">
           <div>
             <h3 class="font-display font-extrabold text-base sm:text-lg text-slate-900">
-              Desain Jersey Volley Lainnya di Katalog
+              Desain Jersey Lainnya di Katalog
             </h3>
             <p class="text-xs text-gray-500">
               Jelajahi model lainnya jika ingin kombinasi warna atau variasi alternatif.
@@ -343,7 +343,7 @@
             @click="catalogStore.navigateTo('catalog')"
             class="text-xs font-bold text-emerald-700 hover:underline flex items-center gap-1"
           >
-            <span>Semua 22 Model</span>
+            <span>Semua {{ catalogStore.products.length }} Model</span>
             <ArrowRight class="w-3.5 h-3.5" />
           </button>
         </div>
@@ -370,7 +370,7 @@
 
 <script setup>
 import { computed } from 'vue'
-import { useCatalogStore } from '../stores/catalog'
+import { useCatalogStore, getCategoryLabel, getCategoryCut } from '../stores/catalog'
 import { useLocaleStore } from '../stores/locale'
 import { useOrdersStore } from '../stores/orders'
 import { 
@@ -395,7 +395,7 @@ const targetProduct = computed(() => {
 })
 
 const productName = computed(() => {
-  if (!targetProduct.value) return 'Volley Jersey Custom'
+  if (!targetProduct.value) return 'Custom Jersey'
   return localeStore.currentLang === 'en' ? targetProduct.value.nameEn : targetProduct.value.nameId
 })
 
@@ -409,7 +409,7 @@ const productImage = computed(() => {
 })
 
 const orderCut = computed(() => {
-  return order.value.cut || (targetProduct.value?.category === 'lengan_pendek' ? 'Lengan Pendek (Wanita)' : 'Dewasa (Unisex / Pria)')
+  return order.value.cut || getCategoryCut(targetProduct.value?.category)
 })
 
 const orderFabric = computed(() => {
@@ -448,7 +448,10 @@ const orderDate = computed(() => {
 })
 
 const relatedProducts = computed(() => {
-  return catalogStore.products.filter(p => p.code !== orderProductCode.value).slice(0, 6)
+  const others = catalogStore.products.filter(p => p.code !== orderProductCode.value)
+  const sameCategory = others.filter(p => p.category === targetProduct.value?.category)
+  const rest = others.filter(p => p.category !== targetProduct.value?.category)
+  return [...sameCategory, ...rest].slice(0, 6)
 })
 
 const openZoom = () => {
@@ -465,7 +468,7 @@ const openTextureGuide = () => {
 
 const copyFullOrderSlip = () => {
   const slipText = `==============================
-RINGKASAN ORDER VOLLEY - NEZO FACTORY
+RINGKASAN ORDER JERSEY - NEZO FACTORY
 Ref ID: ${orderRef.value}
 Tanggal: ${orderDate.value}
 ------------------------------

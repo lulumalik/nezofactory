@@ -54,7 +54,7 @@
                 {{ product.code }}
               </span>
               <span class="px-2 py-0.5 rounded-full text-[11px] font-bold bg-gray-100 text-gray-700 uppercase">
-                {{ product.category === 'lengan_pendek' ? 'Lengan Pendek / Wanita' : 'Volley Regular' }}
+                {{ getCategoryLabel(product.category, localeStore.currentLang) }}
               </span>
             </div>
 
@@ -150,7 +150,7 @@
 
 <script setup>
 import { ref, computed } from 'vue'
-import { useCatalogStore } from '../stores/catalog'
+import { useCatalogStore, getCategoryLabel, getCategoryCut } from '../stores/catalog'
 import { useLocaleStore } from '../stores/locale'
 import { X, MessageCircle, Maximize2, Sparkles, Ruler } from 'lucide-vue-next'
 
@@ -167,7 +167,7 @@ const proceedToWhatsAppOrder = () => {
   const fabricObj = catalogStore.fabrics.find(f => f.id === selectedFabricId.value)
   catalogStore.directToWhatsApp({
     product: product.value,
-    cut: product.value.category === 'lengan_pendek' ? 'Lengan Pendek / Wanita' : 'Dewasa (Unisex / Pria)',
+    cut: getCategoryCut(product.value.category),
     size: selectedSize.value,
     fabric: fabricObj ? fabricObj.name : 'Dryfit Milano',
     notes: 'Mohon info harga dan estimasi lama pengerjaan.'

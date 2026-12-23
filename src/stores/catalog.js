@@ -28,6 +28,46 @@ export const formatWhatsapp = (num) => {
   return `+${cleaned}`
 }
 
+export const getCategoryLabel = (category, lang = 'id') => {
+  const isEn = lang === 'en'
+  const labels = {
+    reguler: isEn ? 'Reguler / Men' : 'Reguler / Pria',
+    lengan_pendek: isEn ? 'Short Sleeve Women' : 'Lengan Pendek Wanita',
+    football: isEn ? 'Football Jersey' : 'Jersey Football',
+    racing: isEn ? 'Racing Jersey' : 'Jersey Racing'
+  }
+  return labels[category] || labels.reguler
+}
+
+export const getCategoryShortLabel = (category, lang = 'id') => {
+  const isEn = lang === 'en'
+  const labels = {
+    reguler: isEn ? 'Reguler' : 'Reguler',
+    lengan_pendek: isEn ? 'Short' : 'Lengan Pendek',
+    football: isEn ? 'Football' : 'Football',
+    racing: isEn ? 'Racing' : 'Racing'
+  }
+  return labels[category] || labels.reguler
+}
+
+export const getCategoryCut = (category) => {
+  const cuts = {
+    lengan_pendek: 'Lengan Pendek (Wanita)',
+    football: 'Football (Dewasa Unisex)',
+    racing: 'Racing (Polo Dewasa)'
+  }
+  return cuts[category] || 'Dewasa (Unisex / Pria)'
+}
+
+export const getCategoryBadgeClass = (category) => {
+  const classes = {
+    lengan_pendek: 'bg-rose-600 text-white',
+    football: 'bg-emerald-600 text-white',
+    racing: 'bg-amber-500 text-slate-950'
+  }
+  return classes[category] || 'bg-slate-800 text-gray-200'
+}
+
 export const useCatalogStore = defineStore('catalog', () => {
   const localeStore = useLocaleStore()
 
@@ -574,8 +614,213 @@ export const useCatalogStore = defineStore('catalog', () => {
       badge: 'Best Seller',
       descriptionId: 'Setelan voli wanita kelas turnamen dengan detail jahitan obras kuat dan celana berpinggang elastis nyaman.',
       descriptionEn: 'Tournament-grade women volleyball set with heavy-duty flatlock stitching and comfortable waistband.'
+    },
+
+    // FOOTBALL JERSEYS (3 items)
+    {
+      id: 'nz-f01',
+      code: 'NZ-F01',
+      nameId: 'Nezo Football Urban Street NZ-F01',
+      nameEn: 'Nezo Football Urban Street NZ-F01',
+      category: 'football',
+      tags: ['football', 'terbaru'],
+      image: '/assets/jersey_football/1.jpeg',
+      colors: ['#0a0a0a', '#991b1b', '#dc2626', '#e5e7eb'],
+      badge: 'Terbaru',
+      descriptionId: 'Jersey football lengan pendek dengan grafis peta jalan merah-hitam yang berani. Dilengkapi nomor punggung, nama pemain, dan aksen hitam pekat untuk tampilan tim yang agresif.',
+      descriptionEn: 'Short-sleeve football jersey with bold red-black street map graphics. Includes back number, player name, and deep black accents for an aggressive team look.'
+    },
+    {
+      id: 'nz-f02',
+      code: 'NZ-F02',
+      nameId: 'Nezo Football Retro Stripe NZ-F02',
+      nameEn: 'Nezo Football Retro Stripe NZ-F02',
+      category: 'football',
+      tags: ['football', 'terbaru'],
+      image: '/assets/jersey_football/2.jpeg',
+      colors: ['#f0ebe1', '#ea580c', '#b91c1c', '#1c1917'],
+      badge: 'Terbaru',
+      descriptionId: 'Jersey football bergaya retro dengan warna krem, stripe oranye di tengah, serta kerah dan manset merah marun. Cocok untuk tim dengan identitas klasik.',
+      descriptionEn: 'Retro-style football jersey in cream with a central orange stripe, maroon collar, and sleeve trims. A great fit for teams with a classic identity.'
+    },
+    {
+      id: 'nz-f03',
+      code: 'NZ-F03',
+      nameId: 'Nezo Football Royal Batik NZ-F03',
+      nameEn: 'Nezo Football Royal Batik NZ-F03',
+      category: 'football',
+      tags: ['football', 'terbaru'],
+      image: '/assets/jersey_football/3.jpeg',
+      colors: ['#142a70', '#1d4ed8', '#b91c1c', '#ffffff'],
+      badge: 'Terbaru',
+      descriptionId: 'Jersey football biru royal dengan motif batik penuh dan panel samping merah. Tampilan megah dengan detail sablon full print.',
+      descriptionEn: 'Royal blue football jersey with an all-over batik motif and red side panels. A striking full-print design with rich detail.'
+    },
+
+    // RACING POLO JERSEYS (12 items)
+    {
+      id: 'nz-r01',
+      code: 'NZ-R01',
+      nameId: 'Nezo Racing Carbon Pink NZ-R01',
+      nameEn: 'Nezo Racing Carbon Pink NZ-R01',
+      category: 'racing',
+      tags: ['racing', 'terbaru'],
+      image: '/assets/jersey_racing/1.jpeg',
+      colors: ['#0b0b0d', '#e91e8c', '#d4d4d8', '#ffffff'],
+      badge: 'Terbaru',
+      descriptionId: 'Jersey racing polo hitam dengan aksen magenta dan garis teknologis modern. Desain NEZO RACING siap untuk tim balap, komunitas motor, atau event otomotif.',
+      descriptionEn: 'Black racing polo jersey with magenta accents and modern tech lines. The NEZO RACING design is ready for racing teams, riding communities, or motorsport events.'
+    },
+    {
+      id: 'nz-r02',
+      code: 'NZ-R02',
+      nameId: 'Nezo Racing Blue Damask NZ-R02',
+      nameEn: 'Nezo Racing Blue Damask NZ-R02',
+      category: 'racing',
+      tags: ['racing', 'terbaru'],
+      image: '/assets/jersey_racing/3.jpeg',
+      colors: ['#0b0b0d', '#f4f4f5', '#1ea7e1', '#0891b2'],
+      badge: 'Terbaru',
+      descriptionId: 'Jersey racing polo dengan panel putih motif damask dan hitam bertata biru elektrik. Elegan sekaligus sporty untuk tim racing.',
+      descriptionEn: 'Racing polo jersey combining a white damask panel with black and electric blue details. Elegant yet sporty for racing squads.'
+    },
+    {
+      id: 'nz-r03',
+      code: 'NZ-R03',
+      nameId: 'Nezo Racing Pink Circuit NZ-R03',
+      nameEn: 'Nezo Racing Pink Circuit NZ-R03',
+      category: 'racing',
+      tags: ['racing', 'terbaru'],
+      image: '/assets/jersey_racing/2.jpeg',
+      colors: ['#0b0b0d', '#e91e8c', '#9ca3af', '#ffffff'],
+      badge: 'Terbaru',
+      descriptionId: 'Jersey racing polo hitam dengan panel abu-abu dan aksen magenta. Potongan rapi dengan grafis garis sirkuit yang dinamis.',
+      descriptionEn: 'Black racing polo jersey with grey panels and magenta accents. Clean cut with dynamic circuit-line graphics.'
+    },
+    {
+      id: 'nz-r04',
+      code: 'NZ-R04',
+      nameId: 'Nezo Racing Red Turbo NZ-R04',
+      nameEn: 'Nezo Racing Red Turbo NZ-R04',
+      category: 'racing',
+      tags: ['racing', 'terbaru'],
+      image: '/assets/jersey_racing/4.jpeg',
+      colors: ['#0b0b0d', '#dc2626', '#f3f4f6', '#9ca3af'],
+      badge: 'Terbaru',
+      descriptionId: 'Jersey racing polo hitam dengan aksen merah dan putih serta detail pola kotak seperti bendera finish. Cocok untuk tim dengan karakter cepat dan tegas.',
+      descriptionEn: 'Black racing polo jersey with red and white accents plus checkered finish-flag detailing. Built for fast, decisive teams.'
+    },
+    {
+      id: 'nz-r08',
+      code: 'NZ-R08',
+      nameId: 'Nezo Racing Agungbond Blue NZ-R08',
+      nameEn: 'Nezo Racing Agungbond Blue NZ-R08',
+      category: 'racing',
+      tags: ['racing', 'terbaru'],
+      image: '/assets/jersey_racing/5.jpeg',
+      colors: ['#0b0b0d', '#0ea5e9', '#e91e8c', '#eab308'],
+      badge: 'Terbaru',
+      descriptionId: 'Jersey racing polo hitam berpanel biru dan magenta dengan emblem Agungbond Pilot Darat serta daftar nama rider di punggung.',
+      descriptionEn: 'Black racing polo jersey with blue and magenta panels, an Agungbond Pilot Darat emblem, and rider name list on the back.'
+    },
+    {
+      id: 'nz-r09',
+      code: 'NZ-R09',
+      nameId: 'Nezo Racing Putra Abah Blue NZ-R09',
+      nameEn: 'Nezo Racing Putra Abah Blue NZ-R09',
+      category: 'racing',
+      tags: ['racing', 'terbaru'],
+      image: '/assets/jersey_racing/6.jpeg',
+      colors: ['#1e3a8a', '#dc2626', '#f8fafc', '#111827'],
+      badge: 'Terbaru',
+      descriptionId: 'Jersey racing polo biru royal dengan aksen merah dan nomor punggung 29. Dilengkapi nama tim Putra Abah dan daftar nama anggota.',
+      descriptionEn: 'Royal blue racing polo jersey with red accents and back number 29. Features the Putra Abah team name and member name list.'
+    },
+    {
+      id: 'nz-r10',
+      code: 'NZ-R10',
+      nameId: 'Nezo Racing Egi FS Navy NZ-R10',
+      nameEn: 'Nezo Racing Egi FS Navy NZ-R10',
+      category: 'racing',
+      tags: ['racing', 'terbaru'],
+      image: '/assets/jersey_racing/7.jpeg',
+      colors: ['#1e3a8a', '#f8fafc', '#22d3ee', '#ef4444'],
+      badge: 'Terbaru',
+      descriptionId: 'Jersey racing polo navy dengan panel putih, aksen cyan dan merah, serta nomor punggung 29 EGI FS. Tampilan modern untuk tim racing.',
+      descriptionEn: 'Navy racing polo jersey with white panels, cyan and red accents, and back number 29 EGI FS. A modern look for racing teams.'
+    },
+    {
+      id: 'nz-r11',
+      code: 'NZ-R11',
+      nameId: 'Nezo Racing Brigez White NZ-R11',
+      nameEn: 'Nezo Racing Brigez White NZ-R11',
+      category: 'racing',
+      tags: ['racing', 'terbaru'],
+      image: '/assets/jersey_racing/8.jpeg',
+      colors: ['#f4f4f5', '#dc2626', '#0b0b0d', '#9ca3af'],
+      badge: 'Terbaru',
+      descriptionId: 'Jersey racing polo putih dengan aksen merah dan hitam, emblem Brigez di punggung, serta grafis silang abu-abu yang tajam.',
+      descriptionEn: 'White racing polo jersey with red and black accents, a Brigez emblem on the back, and sharp grey cross-hatch graphics.'
+    },
+    {
+      id: 'nz-r12',
+      code: 'NZ-R12',
+      nameId: 'Nezo Racing Haris SHM Black NZ-R12',
+      nameEn: 'Nezo Racing Haris SHM Black NZ-R12',
+      category: 'racing',
+      tags: ['racing', 'terbaru'],
+      image: '/assets/jersey_racing/9.jpeg',
+      colors: ['#0b0b0d', '#dc2626', '#9ca3af', '#f4f4f5'],
+      badge: 'Terbaru',
+      descriptionId: 'Jersey racing polo hitam dengan grafis silang gelap, aksen merah, dan nomor punggung 023 Haris SHM. Bergaya garasi balap modern.',
+      descriptionEn: 'Black racing polo jersey with dark cross-hatch graphics, red accents, and back number 023 Haris SHM. Modern race-garage styling.'
+    },
+    {
+      id: 'nz-r13',
+      code: 'NZ-R13',
+      nameId: 'Nezo Racing Putra Mekar Gold NZ-R13',
+      nameEn: 'Nezo Racing Putra Mekar Gold NZ-R13',
+      category: 'racing',
+      tags: ['racing', 'terbaru'],
+      image: '/assets/jersey_racing/10.jpeg',
+      colors: ['#0b0b0d', '#c69c3a', '#f4f4f5', '#1d4ed8'],
+      badge: 'Terbaru',
+      descriptionId: 'Jersey racing polo hitam dengan aksen emas dan emblem singa Putra Mekar di punggung. Memberi kesan mewah dan berwibawa.',
+      descriptionEn: 'Black racing polo jersey with gold accents and a Putra Mekar lion emblem on the back. Delivers a luxurious, commanding impression.'
+    },
+    {
+      id: 'nz-r14',
+      code: 'NZ-R14',
+      nameId: 'Nezo Racing Gehu Haneut Grey NZ-R14',
+      nameEn: 'Nezo Racing Gehu Haneut Grey NZ-R14',
+      category: 'racing',
+      tags: ['racing', 'terbaru'],
+      image: '/assets/jersey_racing/12.jpeg',
+      colors: ['#0b0b0d', '#475569', '#dc2626', '#f4f4f5'],
+      badge: 'Terbaru',
+      descriptionId: 'Jersey racing polo hitam dengan panel abu-abu kebiruan, aksen merah, dan grafis gelombang gelap. Dilengkapi name tag Gehu Haneut Cabang Cilutung.',
+      descriptionEn: 'Black racing polo jersey with slate-blue panels, red accents, and dark wave graphics. Features the Gehu Haneut Cabang Cilutung name tag.'
+    },
+    {
+      id: 'nz-r15',
+      code: 'NZ-R15',
+      nameId: 'Nezo Racing RJM Purple NZ-R15',
+      nameEn: 'Nezo Racing RJM Purple NZ-R15',
+      category: 'racing',
+      tags: ['racing', 'terbaru'],
+      image: '/assets/jersey_racing/11.jpeg',
+      colors: ['#0b0b0d', '#f4f4f5', '#a855f7', '#7c3aed'],
+      badge: 'Terbaru',
+      descriptionId: 'Jersey racing polo kombinasi hitam dan putih dengan aksen ungu elektrik serta emblem RJM Rizky Jaya Mandiri. Desain maskulin untuk tim racing.',
+      descriptionEn: 'Black and white racing polo jersey with electric purple accents and the RJM Rizky Jaya Mandiri emblem. Masculine styling for racing teams.'
     }
   ])
+
+  // Put the newest collections (Football & Racing) first so new products are immediately visible
+  products.value.sort((a, b) => {
+    const isNewCollection = (p) => p.category === 'football' || p.category === 'racing'
+    return Number(isNewCollection(b)) - Number(isNewCollection(a))
+  })
 
   // 4. CUSTOMER REVIEWS & GALLERY DATA (15 actual team photos)
   const customerReviews = ref([
@@ -721,10 +966,8 @@ export const useCatalogStore = defineStore('catalog', () => {
     let list = products.value
 
     // category filter
-    if (selectedCategory.value === 'reguler') {
-      list = list.filter(p => p.category === 'reguler')
-    } else if (selectedCategory.value === 'lengan_pendek') {
-      list = list.filter(p => p.category === 'lengan_pendek')
+    if (selectedCategory.value === 'reguler' || selectedCategory.value === 'lengan_pendek' || selectedCategory.value === 'football' || selectedCategory.value === 'racing') {
+      list = list.filter(p => p.category === selectedCategory.value)
     } else if (selectedCategory.value === 'populer') {
       list = list.filter(p => p.tags.includes('populer'))
     } else if (selectedCategory.value === 'terbaru') {

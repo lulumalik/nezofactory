@@ -53,7 +53,7 @@
                 :key="p.id" 
                 :value="p.code"
               >
-                {{ p.code }} - {{ isEn ? p.nameEn : p.nameId }} ({{ p.category === 'lengan_pendek' ? 'Wanita/Short' : 'Reguler' }})
+                {{ p.code }} - {{ isEn ? p.nameEn : p.nameId }} ({{ getCategoryLabel(p.category, localeStore.currentLang) }})
               </option>
             </select>
           </div>
@@ -71,6 +71,8 @@
             >
               <option value="Dewasa (Unisex / Pria)">{{ localeStore.t('cutAdult') }}</option>
               <option value="Lengan Pendek (Wanita / Cap Sleeves)">{{ localeStore.t('cutWomen') }}</option>
+              <option value="Football (Dewasa Unisex)">Jersey Football (Dewasa Unisex)</option>
+              <option value="Racing (Polo Dewasa)">Jersey Racing (Polo Dewasa)</option>
               <option value="Anak-Anak (Kids 1-12 Th)">{{ localeStore.t('cutKids') }}</option>
               <option value="Campuran Roster Tim (Dewasa + Anak)">Campuran / Custom Roster</option>
             </select>
@@ -258,7 +260,7 @@
 
 <script setup>
 import { ref, computed, watch } from 'vue'
-import { useCatalogStore } from '../stores/catalog'
+import { useCatalogStore, getCategoryLabel, getCategoryCut } from '../stores/catalog'
 import { useLocaleStore } from '../stores/locale'
 import { MessageCircle, X, CheckCircle2, Settings, ExternalLink } from 'lucide-vue-next'
 
@@ -284,11 +286,14 @@ const formData = ref({
 watch(() => catalogStore.orderTargetProduct, (target) => {
   if (target) {
     selectedProductCode.value = target.code
-    if (target.category === 'lengan_pendek') {
-      formData.value.cut = 'Lengan Pendek (Wanita / Cap Sleeves)'
-    }
+    formData.value.cut = getCategoryCut(target.category)
   }
 }, { immediate: true })
+
+watch(selectedProductCode, (code) => {
+  const p = catalogStore.products.find(item => item.code === code)
+  if (p) formData.value.cut = getCategoryCut(p.category)
+})
 
 const currentProduct = computed(() => {
   return catalogStore.products.find(p => p.code === selectedProductCode.value) || catalogStore.products[0]
@@ -300,7 +305,7 @@ const currentProductImage = computed(() => {
 
 const rawMessageText = computed(() => {
   const isEn = localeStore.currentLang === 'en'
-  let msg = `Halo Admin NEZO FACTORY, saya ingin konsultasi / pesan jersey voli custom:\n\n`
+  let msg = `Halo Admin NEZO FACTORY, saya ingin konsultasi / pesan jersey custom:\n\n`
   if (currentProduct.value) {
     msg += `📌 Produk: ${currentProduct.value.code} - ${isEn ? currentProduct.value.nameEn : currentProduct.value.nameId}\n`
   }
